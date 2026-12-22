@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>Test FAIR on Android | Nova Operator</title>
+  <meta name="description" content="Try FAIR for 14 days. Compare power, internet and mobile plans and tell us how the numbers look. Free Android test in NZ, Australia, Canada, the UK and the US.">
+  <link rel="canonical" href="https://jacobfox83-arch.github.io/test/">
+  <link rel="icon" href="icon.png">
+  <meta property="og:title" content="Help test FAIR on Android">
+  <meta property="og:description" content="Which utility plan costs less? Compare two plans and tell us if the numbers make sense. Join the free 14-day test.">
+  <meta property="og:image" content="https://jacobfox83-arch.github.io/test/share.png">
+  <meta property="og:url" content="https://jacobfox83-arch.github.io/test/">
+  <meta property="og:type" content="website">
+  <meta name="referrer" content="no-referrer">
+  <style>
+  *{box-sizing:border-box}
+  :root{--ink:#151519;--gold:#ffbf00;--line:#deddd7;--muted:#50515b}
+  body{background:#fbfaf7;color:var(--ink);margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header,main,footer{width:min(90%,1120px);margin:auto}
+  header,footer,.brand,button,.join{display:flex;align-items:center}
+  header,footer{justify-content:space-between}
+  header{height:90px;border-bottom:1px solid var(--line)}
+  .brand{font-size:29px;font-weight:900;letter-spacing:-1.6px}
+  .brand img{margin-right:10px;border-radius:11px}
+  .brand span{color:#e5a900}
+  button{font:inherit;font-size:15px;color:var(--ink);font-weight:650;background:none;gap:9px;padding:9px 15px;border:1px solid #c8c7c4;border-radius:30px;cursor:pointer}
+  button[hidden]{display:none}
+  svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+  main{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:7%;padding:clamp(36px,5vw,70px) 0}
+  h1{font-size:clamp(46px,5.2vw,72px);line-height:1.04;letter-spacing:-.062em;margin:15px 0 20px;font-weight:830}
+  .kicker{font-size:13px;font-weight:750;text-transform:uppercase;letter-spacing:.11em;display:flex;align-items:center;gap:9px}
+  .kicker:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+  p{margin:0}
+  .intro{font-size:clamp(17px,1.45vw,20px);line-height:1.5}
+  .countries{color:var(--muted);margin-top:12px;font-size:15px}
+  .account{font-weight:650;margin:26px 0 12px}
+  a{color:inherit;text-underline-offset:3px}
+  .join{gap:13px;border-radius:14px;padding:15px 20px 15px 15px;font-size:18px;font-weight:730;text-decoration:none;background:var(--gold);letter-spacing:-.025em}
+  .join b{border:1.5px solid currentColor;font-size:15px;min-width:30px;height:30px;text-align:center;border-radius:50%;line-height:27px}
+  .join svg{margin-left:auto;flex:none}
+  .join+ p{font-size:15px;color:var(--muted);margin:6px 0 15px 4px}
+  .play{background:var(--ink);color:white}
+  .join:hover,button:hover{box-shadow:0 3px 12px #14141421}
+  :focus-visible{outline:3px solid #2955ce;outline-offset:4px}
+  details{border-top:1px solid var(--line);margin-top:23px;padding-top:15px;font-size:15px}
+  summary{cursor:pointer;font-weight:650}
+  details p{margin-top:10px;color:var(--muted)}
+  figure{margin:0}
+  .display{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:530px;height:clamp(530px,53vw,666px);border-radius:34px;background:#ffc326}
+  .display:before{content:"";position:absolute;inset:0;z-index:-1;background:#ffe495;clip-path:polygon(56% 0,100% 0,69% 38%,98% 38%,17% 100%,45% 52%,16% 52%)}
+  .display img{height:82%;width:auto;max-width:77%;max-height:550px;aspect-ratio:9/16;object-fit:cover;position:absolute;transform:rotate(6deg);border-radius:32px;border:8px solid #101014;box-shadow:0 0 0 2px #676761,0 18px 35px #683e004d}
+  figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:12px}
+  footer{border-top:1px solid var(--line);padding:19px 0 30px;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  @media(max-width:800px){
+    header,main,footer{width:min(89%,530px)}
+    header{height:73px}.brand{font-size:24px}.brand img{width:36px;height:36px}
+    main{display:flex;flex-direction:column;align-items:stretch;gap:27px;padding:28px 0}
+    h1{font-size:clamp(36px,10.2vw,52px);margin:12px 0 14px}
+    .intro{font-size:17px}.account{margin:21px 0 10px;font-size:15px}
+    .join{font-size:17px;padding:14px 13px;gap:9px}
+    .display{height:min(120vw,550px);min-height:0;border-radius:22px}
+    .display img{border-width:6px;border-radius:24px}
+    button{font-size:14px;padding:8px 12px}
+  }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icon.png" width="44" height="44" alt="">FAIR<span>.</span></div>
+    <button type="button" id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg><span aria-live="polite">Share invite</span></button>
+  </header>
+  <main>
+    <section>
+      <div class="kicker">Free 14-day closed test</div>
+      <h1>Test FAIR on Android</h1>
+      <p class="intro">Compare two power, internet or mobile plans. Can you tell which one costs less? Tell us if a price or fee looks wrong.</p>
+      <p class="countries">For adults whose Google Play country is New Zealand, Australia, Canada, the UK or the US.</p>
+      <p class="account">Use the same Google account for both steps.</p>
+      <a class="join" target="_blank" rel="noopener noreferrer" href="https://groups.google.com/g/nova-operator-testers"><b>1</b> Join Nova App Testers <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <p>Tap <strong>Join group</strong>, then return here. Already a member? Go to step 2.</p>
+      <a class="join play" target="_blank" rel="noopener noreferrer" href="https://play.google.com/apps/testing/nz.co.fair.utilitycompare"><b>2</b> Opt in on Google Play <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <p>Tap <strong>Become a tester</strong> and install FAIR. Stay opted in for 14 consecutive days and try a few comparisons along the way.</p>
+      <details>
+        <summary>Having trouble joining?</summary>
+        <p>If Google Play says the app is unavailable, check the account photo on the group page, in your browser and in the Play Store. All three should use the same account. Check your Play country, then try step 2 again in a few minutes.</p>
+      </details>
+      <details>
+        <summary>How do I send feedback?</summary>
+        <p>Use the private feedback section on FAIR’s Google Play listing. Tell us what you expected, what you saw and which device you used. Sample numbers are fine. Keep bills, addresses and account details private.</p>
+      </details>
+    </section>
+    <figure>
+      <div class="display"><img src="compare.png" width="1080" height="1920" alt="FAIR comparing two electricity providers side by side in Auckland"></div>
+      <figcaption>Example prices from the app. Your rates may vary.</figcaption>
+    </figure>
+  </main>
+  <footer><span>FAIR by Nova Operator · Contains ads</span><a href="/privacy-policy.html">Privacy policy</a></footer>
+  <script>
+    const share = document.getElementById('share');
+    const url = document.querySelector('link[rel=canonical]').href;
+    if (navigator.share || navigator.clipboard) share.hidden = false;
+    share.addEventListener('click', async () => {
+      try {
+        if (navigator.share) {
+          await navigator.share({title:document.title, text:'Help test FAIR on Android for 14 days.', url});
+        } else {
+          await navigator.clipboard.writeText(url);
+          const label=share.querySelector('span');
+          label.textContent='Link copied';
+          setTimeout(()=>label.textContent='Share invite',2500);
+        }
+      } catch (e) {
+        if (e.name!=='AbortError') window.prompt('Copy this invite link',url);
+      }
+    });
+  </script>
+</body>
+</html>
